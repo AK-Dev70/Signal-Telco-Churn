@@ -1,0 +1,4 @@
+customerID,tenure,MonthlyCharges,TotalCharges,Contract,InternetService,PaymentMethod,PaperlessBilling,PhoneService,MultipleLines,OnlineSecurity,OnlineBackup,DeviceProtection,TechSupport,StreamingTV,StreamingMovies
+DEMO-A,3,80,240,Month-to-month,Fiber optic,Electronic check,Yes,Yes,No,No,No,No,No,Yes,No
+DEMO-B,48,60,2860,Two year,DSL,Credit card (automatic),Yes,Yes,No,Yes,Yes,No,No,No,No
+DEMO-C,0,20,,One year,No,Mailed check,No,Yes,No,No internet service,No internet service,No internet service,No internet service,No internet service,No internet service

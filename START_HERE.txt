@@ -1,0 +1,70 @@
+SIGNAL | CUSTOMER CHURN ANALYSIS AND PREDICTION
+Windows quick start
+
+1. EXTRACT FIRST
+   Right-click the downloaded ZIP and choose Extract All. Open the extracted
+   Signal folder. Keep the project together in a writable folder, for example
+   Documents\Signal. Do not run the scripts from inside the ZIP.
+
+2. REVIEW THE PROJECT WITHOUT INSTALLING ANYTHING
+   Double-click Dashboard.html. If it opens in an editor, right-click it and
+   choose Open with, then Edge or Chrome. It works without internet.
+
+   Try the following five-minute walkthrough.
+   - Overview. Change Contract to Tenure band and compare churn.
+   - Segments. Look at the 0-6 month cell for month-to-month customers.
+   - Model report. Switch between validation and test. Compare F1 and AUC.
+   - Outreach planner. Change the budget from 10% to 20%, then raise cost.
+   - Score an account. Change the contract and reset the fictional profile.
+
+   Read docs\CASE_STUDY.md for the business decision. Open outputs\figures
+   for ready-to-use charts and outputs\metrics.csv for model comparisons.
+   Open the .md files in VS Code and press Ctrl+Shift+V for a formatted view.
+
+3. REBUILD FROM SOURCE WHEN READY
+   Use 64-bit Python 3.12. In a terminal, check with py -3.12 --version.
+   Double-click Run_Windows.cmd. This creates .venv in this folder, installs
+   packages there, rebuilds the dashboard and charts, runs the tests, scores
+   three demo profiles and opens the dashboard. It does not publish anything.
+   Internet is needed for first-time package installation and if the IBM CSV
+   is missing. The Windows ZIP includes the CSV. No admin access is required.
+
+   To run manually, open the Signal folder in VS Code, click Terminal >
+   New Terminal and enter each of these commands separately in PowerShell.
+
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe pipeline.py
+   .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+   .\.venv\Scripts\python.exe score.py examples\profiles.csv
+
+   These commands call the interpreter directly. No activation or execution
+   policy change is needed. Later runs can start at the pipeline command.
+
+4. EXPLORE THE NOTEBOOK (OPTIONAL)
+   Install the Python and Jupyter extensions in VS Code. Then run
+   .\.venv\Scripts\python.exe -m pip install ipykernel
+   Open analysis\Churn_Analysis.ipynb. Choose Select Kernel, then the project
+   .venv interpreter. The notebook includes results. Run All to reproduce them.
+   After changing the pipeline, rerun pipeline.py to refresh Dashboard.html.
+
+5. SCORE YOUR OWN FICTIONAL PROFILES
+   Copy examples\profiles.csv to examples\my_profiles.csv. Keep the header
+   and category spellings. Use unique dummy IDs and omit the Churn column.
+   Leave TotalCharges blank if unknown. Save as CSV and run
+
+   .\.venv\Scripts\python.exe score.py examples\my_profiles.csv
+
+   See outputs\local\scores.csv. Each run replaces that local score file.
+   Use --out outputs\local\another.csv to keep a separate result.
+   Do not include real personal data or local exports in a public repository.
+
+TROUBLESHOOTING
+   If py is unavailable, install the Python 3.12 Windows launcher, or use
+   python in place of py -3.12 after confirming python --version is 3.12.
+   For a source checksum error, restore the original CSV from the Windows ZIP.
+   For a permission error, close any open output CSV in Excel and rerun.
+   For an empty dashboard preview, download and open the HTML in a browser
+   with JavaScript enabled. A ZIP preview or text editor cannot run the app.
+
+Review the laptop copy first. Keep the separate GitHub archive for later.

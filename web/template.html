@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal • Telco churn analysis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#132e35;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+:root{--deep:#102e36;--teal:#076e64;--soft:#e3f3ed;--edge:#d8e2de;--muted:#506871;--orange:#b74327}
+.wrap{width:min(1160px,92%);margin:auto}header{background:var(--deep);color:#fff}
+.row,nav,.between{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.between{justify-content:space-between}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.7px;padding:20px 0}.brand svg{width:32px;vertical-align:middle;margin-right:8px}
+.eyebrow,small{font-size:11px;letter-spacing:1.45px;font-weight:700;text-transform:uppercase}
+header small{color:#a7d9cb}nav{gap:26px}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
+button{font-weight:600;background:white;border:1px solid var(--edge);border-radius:7px;padding:8px 14px}
+nav button{padding:10px 0 13px;background:none;color:#c0d5d6;border:0;border-radius:0;border-bottom:3px solid transparent;font-size:14px}
+nav button[aria-pressed=true],nav button:hover{color:#fff;border-color:#7fe0bd}
+:focus-visible{outline:3px solid #db9222;outline-offset:3px}main{padding:32px 0 12px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.4vw,42px);letter-spacing:-1.3px;line-height:1.13;margin:6px 0 10px}
+h2{font-size:20px;letter-spacing:-.5px;margin-bottom:4px;line-height:1.3}h3{font-size:16px}
+p,.note,footer{color:var(--muted)}.note,footer{font-size:13px}.eyebrow{color:var(--teal)}
+.cards,.grid,.fields,.pair{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+article,.card{background:white;border:1px solid var(--edge);border-radius:14px;padding:23px;min-width:0}
+article.full{margin-top:20px}.card{padding:20px}.card span{display:block;font-weight:600;color:var(--muted);font-size:14px}
+.card strong,.big{font-size:clamp(25px,3vw,36px);line-height:1.5;letter-spacing:-.9px;display:block}
+.accent strong{color:var(--orange)}.dark{background:var(--deep);color:white;border-color:transparent}
+.dark p,.dark .note{color:#c0d7d8}.dark .eyebrow,.dark strong{color:#90ebc6}.dark h2{margin:12px 0;font-size:24px}
+.dark hr{border:0;border-top:1px solid #35545b;margin:19px 0}.dark button{background:#92eac5;color:#102e36;border:0;margin-top:20px}
+select,input[type=number]{border:1px solid #bdcfca;padding:9px 10px;border-radius:7px;background:white;max-width:100%;font-size:14px}
+label{font-size:14px;font-weight:600}input[type=range]{width:100%;accent-color:var(--teal);margin:16px 0 6px;cursor:pointer}
+.bar{display:grid;grid-template-columns:minmax(120px,28%) 1fr 62px;gap:12px;align-items:center;font-size:14px;margin-top:18px}
+.bar b{text-align:right}.track{background:#ebf0ee;height:14px;border-radius:4px;position:relative}
+.fill{height:100%;background:var(--teal);border-radius:4px}.marker{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed #a84a28}
+.scroll{overflow:auto;margin-top:13px}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}td,th{padding:12px 10px;white-space:nowrap;border-bottom:1px solid #e6ece9}
+th{font-size:12px;font-weight:600;color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:0}tr:last-child td{border-bottom:0}
+.heat{border-collapse:separate;border-spacing:5px;text-align:center}.heat td{border:0;padding:2px 1px;border-radius:6px}.heat td:first-child{text-align:left;padding-left:0}
+.heat span{display:block;font-size:12px}.heat b{font-size:17px}.soft{background:var(--soft);padding:14px 16px;border-radius:8px;margin-top:18px;color:#154e47}
+.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.fields select,.fields input{display:block;width:100%;margin-top:6px}
+footer{padding:20px 0 30px}a{color:var(--teal)}.space{margin-top:18px}li{margin-bottom:9px}
+[hidden]{display:none!important}.dark .track{background:#436168;margin:10px 0 18px}.dark .fill{background:#90ebc6}
+select:disabled{background:#f2f5f4;color:#5f6a6a}details{margin-top:18px}summary{cursor:pointer;font-weight:600}
+@media(max-width:980px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.pair{grid-template-columns:minmax(0,1fr)}article,.card{padding:15px}.cards,.grid{gap:9px}.wrap{width:94%}header small{display:none}nav{gap:3px 18px}nav button{font-size:13px;padding:5px 0 9px}.bar{grid-template-columns:100px 1fr 50px;font-size:12px;gap:6px}.fields{grid-template-columns:minmax(0,1fr)}.card strong{font-size:23px}.card span,.note{font-size:12px}.card{padding:12px}main{padding-top:22px}}
+@media print{nav,button{display:none}article,.card{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body><header><div class="wrap"><div class="between"><div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path stroke="#88e4bd" stroke-width="6" stroke-linecap="round" d="M4 26V21M13 26V6M22 26V15M31 26V3"/></svg>Signal</div><small>Telco retention &nbsp; / &nbsp; IBM sample</small></div>
+<nav id="nav" aria-label="Analysis">
+<button onclick="show(0)" aria-pressed="true">Overview</button><button onclick="show(1)">Segments</button><button onclick="show(2)">Model report</button><button onclick="show(3)">Outreach planner</button><button onclick="show(4)">Score an account</button>
+</nav></div></header>
+<main class="wrap"><noscript>Open this file in a browser with JavaScript enabled to explore the analysis.</noscript>
+<section id="p0">
+<div class="eyebrow">01 / Customer base</div><h1>Where are customers leaving?</h1>
+<p>Churn in the last month of the sample, across all accounts.</p>
+<div class="cards" id="summary"></div>
+<div class="grid"><article><div class="between"><h2>Churn by segment</h2><select id="breakdown" aria-label="Choose breakdown" onchange="bars()"></select></div>
+<div class="note">Dashed line marks overall churn. Bars use a common 0–100% scale.</div><div id="bars"></div>
+<div id="insight" class="soft"></div></article>
+<article class="dark"><div class="eyebrow">Priority segment</div><h2>Focus on the first six months</h2>
+<p>Among month-to-month customers with 0–6 months of tenure, 780 of 1,413 left.</p><hr>
+<strong class="big">55.2%</strong><p>Churn in this group, more than double the sample average.</p>
+<button onclick="show(1)">Inspect the evidence →</button></article></div>
+<article class="full"><h2>Which customers should the team contact first?</h2>
+<p id="top"></p><button class="space" onclick="show(3)">Try a contact budget →</button></article>
+</section>
+<section id="p1" hidden><div class="eyebrow">02 / Exploratory analysis</div><h1>How do segments compare?</h1><p>Compare rates with account counts and the monthly charges associated with churn.</p>
+<article class="full"><h2>Churn by contract and tenure</h2><p class="note">Columns show months with the provider. Each cell gives the churn rate and the number who left out of the total.</p><div id="heat" class="scroll"></div>
+<p class="note">Read small groups carefully. Zero churn among 29 accounts is weak evidence of zero underlying risk.</p></article>
+<article class="full"><div class="between"><h2>Segment detail</h2><select id="grouping" aria-label="Choose field" onchange="detail()"></select></div>
+<div class="scroll" id="detail"></div><p class="note space">Intervals are 95% Wilson intervals. Demographics appear for descriptive review only and are excluded from the model.</p></article>
+<article class="full"><h2>Do the differences exceed sampling noise?</h2><div class="scroll" id="hyp"></div><p class="note space">Welch differences subtract the stayed group from the churned group. Holm correction covers three comparisons. These are associations in a fictional sample.</p></article></section>
+<section id="p2" hidden><div class="eyebrow">03 / Holdout evaluation</div><h1>How well does the model rank churn?</h1>
+<p id="split"></p>
+<article class="full"><div class="between"><h2>Model comparison</h2><select aria-label="Evaluation split" id="set" onchange="comparison()"><option value="results">Test</option><option value="validation">Validation</option></select></div>
+<div class="scroll" id="comparison"></div><p class="note space">Each cutoff maximizes validation F1 and stays fixed for testing. The baseline assigns the same risk to everyone, so its F1 cutoff flags all accounts.</p>
+<div class="soft" id="selection"></div></article>
+<div class="pair"><article><h2>Who was flagged?</h2><p class="note" id="confLabel"></p><div class="scroll" id="conf"></div><p id="errors" class="space"></p></article>
+<article><h2>What does the model rely on?</h2><p class="note">Average test ROC-AUC decrease when one field is shuffled six times. Bars are relative to the largest decrease.</p><div id="drivers"></div></article></div>
+<article class="full"><h2>How to read these numbers</h2><p>ROC-AUC measures ranking across cutoffs. Average precision (AP) summarizes the precision–recall curve. Precision measures how many flagged accounts left. Recall measures how many churners were flagged. F1 balances the two. Lower Brier scores indicate smaller squared probability errors.</p>
+<p class="space">No dates are available to test performance on a later cohort. Correlated fields can distort feature importance. A field that helps predict churn may be a poor intervention target.</p></article></section>
+<section id="p3" hidden><div class="eyebrow">04 / Planning scenario</div><h1>Who fits into the outreach budget?</h1><p>Rank the test sample by predicted risk. Adjust capacity and assumptions to explore an illustrative one-month campaign.</p>
+<div class="grid"><article><div class="between"><label for="capacity">Contact the highest-risk share</label><b id="pct"></b></div><input type="range" id="capacity" min="1" max="100" value="10" oninput="plan()">
+<div class="between space"><label for="prevent">Share of would-be churn prevented</label><b id="saved"></b></div><input type="range" id="prevent" min="0" max="100" value="10" oninput="plan()">
+<div class="between space"><label for="cost">Cost per contact</label><b id="fee"></b></div><input type="range" min="0" max="30" step=".5" value="3" id="cost" oninput="plan()">
+<div id="planText" class="soft"></div></article>
+<article class="dark" id="scenario" aria-live="polite"></article></div>
+<div class="cards" id="reach"></div>
+<article class="full"><h2>Measure before scaling</h2><p>Randomly split eligible accounts between onboarding assistance and usual care. Compare 30-day churn and net contribution between assigned groups. Track complaints and opt-outs. Only a controlled trial can establish how much churn the campaign prevents.</p>
+<details><summary>How is the scenario calculated?</summary><p class="space">Expected exposure adds each selected account’s churn probability multiplied by its monthly charge. The scenario multiplies this exposure by an assumed prevention rate and deducts the contact cost. It ignores margin, discounts and downstream costs. The model estimates churn risk, not response to outreach.</p></details></article></section>
+<section id="p4" hidden><div class="eyebrow">05 / Logistic regression</div><h1>Score a fictional customer</h1><p>Edit a sample profile to see how the fitted model responds. All calculations run in your browser.</p>
+<div class="grid"><article><div class="between"><h2>Account details</h2><button onclick="resetForm()">Reset example</button></div><div id="fields" class="fields" oninput="predict()" onchange="predict()"></div>
+<p class="note space">Leave total charges blank to use the training median. Inputs are limited to the observed ranges. Use plausible combinations of services and charges.</p></article>
+<article class="dark" id="score" aria-live="polite"></article></div></section>
+</main><footer class="wrap">Signal &nbsp; / &nbsp; <a href="https://github.com/IBM/telco-customer-churn-on-icp4d" target="_blank" rel="noopener">IBM Telco Customer Churn</a> · Fictional accounts · USD assumed for illustration · Offline analysis</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).innerHTML=s;
+const n=x=>x.toLocaleString('en-US'),pct=x=>(100*x).toFixed(1)+'%',usd=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const nameOf=s=>({tenure:'Tenure (months)',MonthlyCharges:'Monthly charges',TotalCharges:'Total charges',gender:'Gender',SeniorCitizen:'Senior citizen (1 = yes)'}[s]||s.replace(/([a-z])([A-Z])/g,'$1 $2'));
+const card=(label,value,desc,accent='')=>'<div class="card '+accent+'"><span>'+label+'</span><strong>'+value+'</strong><div class="note">'+desc+'</div></div>';
+const table=(head,rows,cl='')=>'<table class="'+cl+'"><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const sel=(items,fn=x=>x)=>items.map(x=>'<option value="'+x+'">'+fn(x)+'</option>').join('');
+const groups=k=>D.groups.filter(g=>g.field===k);
+const fields=[...new Set(D.groups.map(g=>g.field))],A=D.all,W=D.winner,M=D.results[W],T=D.capacity[9];
+function show(i){
+  [...el('nav').children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);el('p'+j).hidden=i!==j});
+  window.scrollTo(0,0);
+}
+function bar(name,share,label,mark=false){
+ return '<div class="bar"><span>'+name+'</span><div class="track"><div class="fill" style="width:'+share*100+'%"></div>'+(mark?'<i class="marker" style="left:'+A.rate*100+'%"></i>':'')+'</div><b>'+label+'</b></div>';
+}
+function bars(){
+ const g=groups(el('breakdown').value).sort((a,b)=>b.rate-a.rate),h=g[0];
+ put('bars',g.map(x=>bar(x.group,x.rate,pct(x.rate),true)).join(''));
+ put('insight','<b>'+h.group+'</b> has the highest rate in this comparison. '+n(h.churn)+' of '+n(h.n)+' accounts left, representing '+usd(h.exposed)+' in monthly charges.');
+}
+function detail(){
+ put('detail',table(['Group','Accounts','Left','Churn','95% interval','Charges of churners'],groups(el('grouping').value).map(g=>[g.group,n(g.n),n(g.churn),pct(g.rate),pct(g.lower)+' – '+pct(g.upper),usd(g.exposed)])));
+}
+function comparison(){
+ const split=el('set').value,r=D[split],m=r[W];
+ put('comparison',table(['Model','ROC-AUC','AP','Precision','Recall','F1','Brier','Cutoff'],Object.entries(r).map(([k,v])=>[k===W?'<b>'+k+'</b>':k,v.auc.toFixed(4),v.ap.toFixed(3),pct(v.precision),pct(v.recall),v.f1.toFixed(3),v.brier.toFixed(3),pct(v.threshold)])));
+ put('confLabel',W+' · '+(split==='results'?'Test':'Validation')+' · cutoff '+pct(m.threshold));
+ put('conf',table(['Actual outcome','Flagged','Unflagged'],[['Left',m.tp,m.fn],['Stayed',m.fp,m.tn]]));
+ put('errors','The model missed '+m.fn+' churners and flagged '+m.fp+' people who stayed.');
+}
+function plan(){
+ const c=D.capacity[Number(el('capacity').value)-1],s=Number(el('prevent').value)/100,f=Number(el('cost').value);
+ put('pct',c.pct+'%');put('saved',pct(s));put('fee','$'+f.toFixed(2));
+ put('planText','The top <b>'+n(c.n)+'</b> accounts include <b>'+n(c.caught)+' of '+n(M.tp+M.fn)+'</b> churners. That is '+c.lift.toFixed(2)+'× the churn rate of the full test set.');
+ put('scenario','<div class="eyebrow">Hypothetical monthly result</div><strong class="big">'+usd(c.exposure*s-f*c.n)+'</strong><p>Retained charges less contact cost</p><hr><p>'+usd(c.exposure*s)+' in assumed retained charges<br>− '+usd(f*c.n)+' for outreach</p><hr><div class="note">This scenario assumes equal prevention rates across accounts. It does not measure profit or actual savings.</div>');
+ put('reach',card('Precision',pct(c.precision),'Selected accounts that left')+card('Recall',pct(c.recall),'Share of churners reached')+card('Modeled exposure',usd(c.exposure),'Risk-weighted monthly bills')+card('Observed charges',usd(c.observed),'Selected churners’ monthly bills'));
+}
+const initial={tenure:3,MonthlyCharges:80,TotalCharges:240,Contract:'Month-to-month',InternetService:'Fiber optic',PaymentMethod:'Electronic check',PaperlessBilling:'Yes',PhoneService:'Yes',MultipleLines:'No',OnlineSecurity:'No',OnlineBackup:'No',DeviceProtection:'No',TechSupport:'No',StreamingTV:'Yes',StreamingMovies:'No'};
+const limits={tenure:[0,72,1],MonthlyCharges:[18.25,118.75,.01],TotalCharges:[18.8,8684.8,.01]};
+function resetForm(){
+ put('fields',Object.keys(initial).map(k=>{
+ const r=limits[k],id='f'+k;
+ return '<label for="'+id+'">'+nameOf(k)+(r?'<input type="number" id="'+id+'" min="'+r[0]+'" max="'+r[1]+'" step="'+r[2]+'" '+(k==='TotalCharges'?'':'required')+'>':'<select id="'+id+'">'+sel(Object.keys(D.lr.cat[k]))+'</select>')+'</label>';
+ }).join(''));
+ Object.entries(initial).forEach(([k,v])=>el('f'+k).value=v);
+ predict();
+}
+function probability(x){
+ let z=D.lr.intercept;
+ for(const [k,v] of Object.entries(D.lr.num))z+=((x[k]===''?v.median:Number(x[k]))-v.mean)/v.sd*v.w;
+ for(const [k,v] of Object.entries(D.lr.cat))z+=v[x[k]];
+ return 1/(1+Math.exp(-z));
+}
+function predict(){
+ const x={};let error='';
+ for(const k of Object.keys(initial)){
+ const a=el('f'+k),r=limits[k];
+ if(r&&!a.checkValidity())error=nameOf(k)+' must be between '+r[0]+' and '+r[1]+'.';
+ const missing=k==='MultipleLines'?'No phone service':'No internet service';
+ if(!r&&Object.prototype.hasOwnProperty.call(D.lr.cat[k],missing)){
+ const off=el(k==='MultipleLines'?'fPhoneService':'fInternetService').value==='No';
+ a.disabled=off;
+ for(const opt of a.options)opt.disabled=opt.value===missing&&!off;
+ if(off)a.value=missing;else if(a.value===missing)a.value='No';
+ }
+ x[k]=a.value;
+ }
+ if(error){put('score',error);return}
+ const p=probability(x),threshold=D.results['Logistic regression'].threshold;
+ put('score','<div class="eyebrow">Estimated churn risk</div><strong class="big">'+pct(p)+'</strong><div class="track"><div class="fill" style="width:'+100*p+'%"></div></div><h2>'+(p>=threshold?'Above or at':'Below')+' the '+pct(threshold)+' cutoff</h2><p>Risk-weighted monthly charge</p><strong class="big">'+usd(p*x.MonthlyCharges)+'</strong><hr><p>Changing an input changes the prediction. This does not show what would happen if a customer switched plans.</p>');
+}
+put('summary',card('Accounts',n(A.n),'Unique customer IDs')+card('Churn rate',pct(A.rate),n(A.churn)+' accounts left','accent')+card('Monthly charges',usd(A.charges),'Across all accounts')+card('Churner charges',usd(A.exposed),pct(A.exposed/A.charges)+' of monthly charges'));
+put('breakdown',sel(fields.slice(0,5),nameOf));put('grouping',sel(fields,nameOf));bars();detail();
+put('top','In the test set, the highest-risk 10% contained '+T.caught+' of '+(M.tp+M.fn)+' churners. Contacting these '+T.n+' accounts would reach '+T.lift.toFixed(2)+' times as many churners as random selection would on average.');
+const bands=groups('Tenure band').map(g=>g.group);
+put('heat',table(['Contract',...bands],groups('Contract').map(g=>[g.group,...bands.map(b=>{
+ const x=D.cross.find(c=>c.contract===g.group&&c.band===b);
+ return '<div style="background:rgba(4,108,95,'+(.06+x.rate*1.65)+');color:'+(x.rate>.34?'white':'#102e36')+';padding:12px;border-radius:6px"><b>'+pct(x.rate)+'</b><span>'+n(x.churn)+' / '+n(x.n)+'</span></div>';
+})]),'heat'));
+put('hyp',table(['Factor','Test','Effect','95% interval','Adjusted p'],D.tests.map(t=>[nameOf(t.feature),t.test,t.effect.toFixed(2)+' '+t.unit,t.lower===''?'—':t.lower.toFixed(2)+' to '+t.upper.toFixed(2),t.p_holm.toExponential(2)])));
+put('split','Stratified split with '+n(D.sizes[0])+' training, '+n(D.sizes[1])+' validation and '+n(D.sizes[2])+' test accounts.');
+put('selection','<b>'+W+'</b> led on validation ROC-AUC by less than 0.001. This is a close comparison. Random forest scored slightly higher on test F1.');
+put('drivers',D.drivers.slice(0,5).map(x=>bar(nameOf(x.feature),x.drop/D.drivers[0].drop,x.drop.toFixed(3))).join(''));
+comparison();plan();resetForm();
+</script></body></html>
